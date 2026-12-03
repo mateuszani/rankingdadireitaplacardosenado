@@ -913,6 +913,15 @@ def main():
         CAM = coletar_gasto_senado(hoje)
         if CAM:
             CAM["em"] = hoje.isoformat()
+        else:
+            # a página do Senado às vezes fica fora do ar: reaproveita o último valor publicado do mesmo ano
+            try:
+                c0 = requests.get(SITE_URL + "lista.json", timeout=30).json().get("CAM")
+                if c0 and c0.get("ano") == hoje.year:
+                    CAM = dict(c0, reaproveitado=True)
+                    log("  página de execução orçamentária do Senado fora do ar; mantido o último valor publicado")
+            except Exception:
+                pass
         log(f"  gasto do Senado: {CAM}")
         faltas = {"mandatos": [i for i, v in MAND.items() if v is None],
                   "votações": [y for y, v in V.items() if v is None],
