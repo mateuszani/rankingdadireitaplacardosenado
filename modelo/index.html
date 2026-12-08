@@ -378,6 +378,11 @@ details.leis[open]>summary .ab{display:none}details.leis:not([open])>summary .fe
 .cmq span::after{content:"★";margin-left:36px}
 @keyframes cmq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.cmq div{animation-duration:240s}}
+
+/* posição do Nas Ruas nas leis que dividiram o Congresso */
+.nrp{margin-top:8px;font:700 14px var(--f);color:var(--gold)}
+.nrv{display:inline-block;margin-top:6px;font:700 13px/1.4 var(--f);padding:3px 10px;border-radius:999px}
+.nrv.ok{background:#1f6b3a;color:#fff}.nrv.no{background:#8a2a1c;color:#fff}.nrv.nv{background:#5b5b5b;color:#fff}
 </style>
 </head>
 <body>
@@ -687,7 +692,7 @@ list();
  document.addEventListener('click',e=>{if(!e.target.closest('#pcard')&&!e.target.closest('.seat'))card.hidden=true});}
 // votações
 const dt=s=>s.split('-').reverse().join('/');
-document.getElementById('vl').innerHTML=VOT.map(v=>{const s=100*v[4]/(v[4]+v[5]);return `<div class="vcard"><b>${esc(v[6])}</b><div class="split" role="img" aria-label="${v[4]} votos Sim e ${v[5]} votos Não"><i style="width:${s.toFixed(1)}%"></i></div><div class="splitl"><span>${fmt(v[4])} Sim</span><span>${fmt(v[5])} Não</span></div><div class="vm">${dt(v[1])}, ${A(MAT(v[3]),v[2])}${v[8]?`, <span class="${v[8]==='rejeitado'?'vres-r':''}">${v[8]}</span>`:''}</div></div>`}).join('');
+document.getElementById('vl').innerHTML=VOT.map(v=>{const s=100*v[4]/(v[4]+v[5]);return `<div class="vcard"><b>${esc(v[6])}</b><div class="split" role="img" aria-label="${v[4]} votos Sim e ${v[5]} votos Não"><i style="width:${s.toFixed(1)}%"></i></div><div class="splitl"><span>${fmt(v[4])} Sim</span><span>${fmt(v[5])} Não</span></div><div class="vm">${dt(v[1])}, ${A(MAT(v[3]),v[2])}${v[8]?`, <span class="${v[8]==='rejeitado'?'vres-r':''}">${v[8]}</span>`:''}</div>${v[9]?`<div class="nrp">Posição do Nas Ruas: ${v[9]==='S'?'Sim':'Não'}</div>`:''}</div>`}).join('');
 
 // partidos
 let F='divididas';
@@ -896,7 +901,10 @@ function depPage(d){
     const dots='<i></i>'.repeat(y.p)+'<i class="j"></i>'.repeat(y.aj)+'<i class="n"></i>'.repeat(y.an);
     return `<div class="yr"><div class="ln"><b>${y.ano}${y.ano===2026?' <span class="sm">(até agora)</span>':''} ${y.op?FP:''}</b><span>${A(presURL(d.id,y.ano),y.p)} presente, ${A(presURL(d.id,y.ano),y.aj)} justificada, ${A(presURL(d.id,y.ano),y.an)} sem justificativa</span></div><div class="dots" aria-hidden="true">${dots}</div></div>`}).join('');
   const votRows=ys.map((y,k)=>`<tr><td>${y.ano}</td><td>${A(votURL(d.id,y.ano),fmt(vy[k+1]))} <span class="sm">de ${fmt(VY.tot[k])}</span>${y.ov?' '+FP:''}</td><td>${A(propURL(d.id,y.ano),fmt(y.prop))}</td></tr>`).join('');
-  const votes=VOT.map((v,i)=>{const c=d.cod[i]||'-';const o=d.ov21[i];return `<div class="vote${o?' o':''}"><div class="vt">${esc(v[6])}${o?`<br><span class="fp">diferente da maioria do ${N(d.p)}</span>`:''}</div><span class="tag t${c}">${lab[c]}</span><div class="vm">${dt(v[1])}, ${A(MAT(v[3]),v[2])}, ${A(votURL(d.id,v[1].slice(0,4)),'ver nos dados do Senado')}</div></div>`}).join('');
+  const NRS=x=>x==='S'?'Sim':'Não';const meu=c=>c==='S'?'S':(c==='N'||c==='O')?'N':null;
+  const nrTag=(v,c)=>{const p=v[9];if(!p)return '';const m=meu(c);return m?(m===p?`<br><span class="nrv ok">✓ Igual ao Nas Ruas, que defendeu ${NRS(p)}</span>`:`<br><span class="nrv no">✗ Diferente do Nas Ruas, que defendeu ${NRS(p)}</span>`):`<br><span class="nrv nv">Não votou. O Nas Ruas defendeu ${NRS(p)}</span>`};
+  const nrSum=(()=>{let a=0,t=0;VOT.forEach((v,i)=>{if(!v[9])return;t++;if(meu(d.cod[i]||'-')===v[9])a++});return t?` <b>Posição do Nas Ruas:</b> votou igual ao movimento em ${a} das ${t} leis desta lista em que o Nas Ruas marcou posição${t<VOT.length?` (nas outras ${VOT.length-t} o movimento ainda não marcou)`:''}. Faltar, se abster ou obstruir conta como diferente.`:''})();
+  const votes=VOT.map((v,i)=>{const c=d.cod[i]||'-';const o=d.ov21[i];return `<div class="vote${o?' o':''}"><div class="vt">${esc(v[6])}${o?`<br><span class="fp">diferente da maioria do ${N(d.p)}</span>`:''}${nrTag(v,c)}</div><span class="tag t${c}">${lab[c]}</span><div class="vm">${dt(v[1])}, ${A(MAT(v[3]),v[2])}, ${A(votURL(d.id,v[1].slice(0,4)),'ver nos dados do Senado')}</div></div>`}).join('');
   const al=(k,t)=>{const v=d[k];if(v==null)return '';const o=d.o[k];return `<div class="ln"><span>${t} ${o?FP:''}</span>${A(SRC,f1(v))}</div><div class="bar${o?' o':''}"><i style="width:${v}%"></i></div>`};
   return `<div class="dhero"><div class="w"><a class="back" href="#busca">← Todos os senadores</a>
   <div class="fig"><div class="head">${av(d,'bigav')}<div><h1>${esc(d.n)}</h1><div class="tagp"><span>${N(d.p)}</span><span>${UFN[d.uf]||d.uf}</span>${A(SEN(d.id),'Página oficial')}</div></div></div>${money}${stats}</div></div></div>
@@ -910,7 +918,7 @@ function depPage(d){
   <p style="margin-top:14px">Projetos de lei, de lei complementar, de emenda à Constituição e de decreto legislativo (2023 a 2026), como autor ou coautor: <b>${fmt(d.pj)}</b></p></div>
   <div class="card" id="pc"><h2>Propostas separadas por grupo</h2><p class="why">${fmt(d.rs.slice(1,6).reduce((a,b)=>a+b,0))} propostas de 2023 a 2026 em que ele é autor ou coautor. Toque em um grupo para ler uma por uma. <a href="#regra">Como separamos</a></p>
   ${GR.map(([k,t,ds],i)=>`<details class="grp" data-g="${k}"><summary><b>${t}</b><span class="n">${fmt(d.rs[1+i])}${d.og[i]?'<br>'+FP:''}</span><span class="d">${ds}</span></summary><div class="gb">Carregando…</div></details>`).join('')}</div>
-  <div class="card"><h2>Como votou nas ${VOT.length} leis que dividiram o Congresso</h2><p class="why">As votações mais polêmicas do Senado de 2023 a 2026, escolhidas pela coordenação do Nas Ruas. Em azul, quando ele votou diferente da maioria do partido atual dele.${(()=>{let a=0,t=0;VOT.forEach((_,i)=>{const c=d.cod[i],m=MAJ[d.p]&&MAJ[d.p][i];if(!m||!c)return;const mine=c==='S'?'S':(c==='N'||c==='O')?'N':null;if(!mine)return;t++;if(mine===m)a++});return t?` <b>Fidelidade partidária:</b> acompanhou a maioria do ${N(d.p)} em ${a} de ${t} dessas votações em que votou Sim ou Não (${Math.round(100*a/t)}%).`:''})()}</p><details class="leis"><summary><span class="ab">Ver os votos, lei por lei</span><span class="fe">Fechar</span></summary>${votes}</details></div>
+  <div class="card"><h2>Como votou nas ${VOT.length} leis que dividiram o Congresso</h2><p class="why">As votações mais polêmicas do Senado de 2023 a 2026, escolhidas pela coordenação do Nas Ruas. Em azul, quando ele votou diferente da maioria do partido atual dele.${nrSum}${(()=>{let a=0,t=0;VOT.forEach((_,i)=>{const c=d.cod[i],m=MAJ[d.p]&&MAJ[d.p][i];if(!m||!c)return;const mine=c==='S'?'S':(c==='N'||c==='O')?'N':null;if(!mine)return;t++;if(mine===m)a++});return t?` <b>Fidelidade partidária:</b> acompanhou a maioria do ${N(d.p)} em ${a} de ${t} dessas votações em que votou Sim ou Não (${Math.round(100*a/t)}%).`:''})()}</p><details class="leis"><summary><span class="ab">Ver os votos, lei por lei</span><span class="fe">Fechar</span></summary>${votes}</details></div>
   <div class="card"><h2>Com quem votou do mesmo lado</h2><p class="why">De 2023 a 2026, nas votações nominais abertas do plenário em que ele votou Sim ou Não. Em azul, quando o número sai do padrão entre os colegas do ${N(d.p)}.</p>
   ${al('fi','Com o próprio partido')}${d.p!=='PT'?al('pt','Com a maioria do PT'):''}${d.p!=='PL'?al('pl','Com a maioria do PL'):''}${al('gv','Com a orientação do Governo')}
   <p class="sm">Registros nas votações: ${A(SRC,fmt(d.S))} Sim, ${A(SRC,fmt(d.No))} Não e ${A(SRC,fmt(d.A))} outros (abstenção, voto secreto, presença sem voto, presidência e ausências)</p></div>

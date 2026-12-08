@@ -461,7 +461,7 @@ def calcular_votacoes(V, O, sens):
             s, n = sim_nao[i]
             res = {"A": "aprovado", "R": "rejeitado"}.get(str(v.get("resultadoVotacao") or "").upper()[:1], "")
             sel.append([i, data[i], it.get("sigla") or (v.get("identificacao") or "").split(" (")[0], int(v.get("codigoMateria") or 0), s, n,
-                        it["titulo"], cortar(desc, 160), res])
+                        it["titulo"], cortar(desc, 160), res, it.get("posicao") or NRC["votacoes"].get(i, {}).get("posicao") or ""])
         sel.sort(key=lambda v: v[1], reverse=True)
     placar = []
     for v in sel:

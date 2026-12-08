@@ -1,5 +1,5 @@
 {
- "_leia": "Leis que dividiram o Congresso: lista escolhida à mão, aprovada pelo Mateus em 08/12/2026. Só entram votações polêmicas de fato; datas comemorativas e assuntos burocráticos ficam de fora. id = código oficial da votação; titulo = resumo em linguagem simples, fiel à ementa oficial. Para tirar uma lei, apague o bloco dela; para pôr, copie um bloco e troque id, sigla e titulo. Se a lista ficar vazia, o site volta à regra automática antiga.",
+ "_leia": "Leis que dividiram o Congresso: lista escolhida à mão, aprovada pelo Mateus em 08/12/2026. Só entram votações polêmicas de fato; datas comemorativas e assuntos burocráticos ficam de fora. id = código oficial da votação; titulo = resumo em linguagem simples, fiel à ementa oficial. Para tirar uma lei, apague o bloco dela; para pôr, copie um bloco e troque id, sigla e titulo. Se a lista ficar vazia, o site volta à regra automática antiga. Campo \"posicao\" (S ou N) = posição do Nas Ruas, aprovada pelo Mateus em 08/12/2026; sem o campo, vale a de posicoes_nasruas.json; sem nenhuma, o site não mostra posição.",
  "votacoes": [
   {
    "id": "7041-4356",
@@ -24,32 +24,38 @@
   {
    "id": "6951-4268",
    "sigla": "PLP 177/2023",
-   "titulo": "Aumenta de 513 para 531 o número de deputados federais, a partir de 2027"
+   "titulo": "Aumenta de 513 para 531 o número de deputados federais, a partir de 2027",
+   "posicao": "N"
   },
   {
    "id": "6935-4252",
    "sigla": "PL 2159/2021",
-   "titulo": "Nova lei geral do licenciamento ambiental"
+   "titulo": "Nova lei geral do licenciamento ambiental",
+   "posicao": "S"
   },
   {
    "id": "6874-4190",
    "sigla": "PEC 9/2023",
-   "titulo": "Perdoa os partidos que não cumpriram a cota mínima de dinheiro para candidaturas de mulheres e de pessoas negras (2º turno)"
+   "titulo": "Perdoa os partidos que não cumpriram a cota mínima de dinheiro para candidaturas de mulheres e de pessoas negras (2º turno)",
+   "posicao": "N"
   },
   {
    "id": "6782-4100",
    "sigla": "PEC 8/2021",
-   "titulo": "Limita as decisões individuais (monocráticas) dos ministros do STF e os pedidos de vista (2º turno)"
+   "titulo": "Limita as decisões individuais (monocráticas) dos ministros do STF e os pedidos de vista (2º turno)",
+   "posicao": "S"
   },
   {
    "id": "6777-4096",
    "sigla": "PEC 45/2019",
-   "titulo": "Reforma tributária: troca 5 impostos (PIS, Cofins, IPI, ICMS e ISS) por CBS e IBS"
+   "titulo": "Reforma tributária: troca 5 impostos (PIS, Cofins, IPI, ICMS e ISS) por CBS e IBS",
+   "posicao": "N"
   },
   {
    "id": "6756-4077",
    "sigla": "PL 2903/2023",
-   "titulo": "Marco temporal em lei: terra indígena só onde havia ocupação indígena em 5 de outubro de 1988"
+   "titulo": "Marco temporal em lei: terra indígena só onde havia ocupação indígena em 5 de outubro de 1988",
+   "posicao": "S"
   }
  ]
 }
