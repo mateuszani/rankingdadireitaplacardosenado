@@ -347,6 +347,37 @@ footer b{color:var(--gold)}
 #mesc[hidden],#ultv[hidden]{display:none!important}
 #plen .seat.on{stroke:#fff;stroke-width:4}#plen .seat:focus{outline:none;stroke:#fff;stroke-width:4}
 #nrvc[hidden]{display:none!important}
+
+/* foto oficial por cima das iniciais (se a foto não carregar, ficam as iniciais) */
+.av,.bigav{position:relative;overflow:hidden}
+.av img,.bigav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:50%}
+.fig .bigav{width:104px;height:104px}
+/* quem é + contato */
+#pfc .bio{font-size:17px;line-height:1.55;margin:6px 0 4px}
+#pfc h3{font:800 17px var(--f);margin:18px 0 8px}
+#pfc .ct{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 14px;margin:0}
+#pfc .ct dt{font-weight:700;color:var(--mut)}
+#pfc .ct dd{margin:0;overflow-wrap:anywhere}
+#pfc .bt{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+#pfc .bt a{display:inline-flex;align-items:center;gap:6px;font:800 15px var(--f);padding:10px 16px;border-radius:999px;background:var(--navy);color:var(--gold);text-decoration:none}
+#pfc .bt a.cl{background:var(--gold);color:var(--navy)}
+@media (max-width:560px){#pfc .ct{grid-template-columns:1fr;gap:2px}#pfc .ct dd{margin-bottom:8px}}
+
+/* leis que dividiram o Congresso: fechadas atrás de um botão */
+details.leis>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:800 17px var(--f);padding:14px 22px;border-radius:999px;background:var(--gold);color:var(--navy);margin-top:6px}
+details.leis>summary::-webkit-details-marker{display:none}
+details.leis>summary::after{content:"▾";font-size:15px;transition:transform .2s}
+details.leis[open]>summary::after{transform:rotate(180deg)}
+details.leis[open]>summary .ab{display:none}details.leis:not([open])>summary .fe{display:none}
+.card details.leis>summary{background:var(--navy);color:var(--gold);font-size:15px;padding:11px 18px}
+.vres-r{color:#ff9a8a}
+
+/* barra animada de comparações (mesmo estilo da barra da home do Nas Ruas) */
+.cmq{background:var(--gold);color:var(--navy);overflow:hidden;white-space:nowrap;padding:14px 0;margin:18px calc(50% - 50vw) 6px;transform:rotate(-1.2deg)}
+.cmq div{display:inline-flex;gap:36px;animation:cmq 60s linear infinite;font:900 clamp(17px,2.4vw,26px) var(--f);text-transform:uppercase}
+.cmq span::after{content:"★";margin-left:36px}
+@keyframes cmq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.cmq div{animation-duration:240s}}
 </style>
 </head>
 <body>
@@ -381,6 +412,7 @@ footer b{color:var(--gold)}
 <p class="intro">Quanto o Senado Federal já pagou neste ano com dinheiro dos impostos: salários, servidores, aposentadorias, gabinetes, prédios, contratos e todo o resto. O velocímetro mostra a velocidade do gasto, em reais por segundo.</p>
 <div class="gauge" id="gauge"></div>
 <div class="speed" id="speed"></div>
+<div class="cmq" id="cmqw" aria-hidden="true" hidden><div id="cmq"></div></div>
 <h3 style="margin:22px 0 4px;font:800 18px var(--f);color:var(--paper)">Com esse dinheiro daria para pagar</h3>
 <div class="speed" id="equiv"></div>
 <p class="sm" id="equivnota" style="margin-top:8px"></p>
@@ -440,9 +472,9 @@ footer b{color:var(--gold)}
 </div></section>
 
 <section class="sheet dark" id="votacoes"><div class="w">
-<div class="sec-h"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><h2>As __N21__ votações que dividiram o plenário</h2></div>
-<p class="intro">Votações nominais abertas de projetos e propostas de emenda à Constituição em 2025 e 2026 em que o lado que perdeu teve pelo menos 20% dos votos. Na página de cada senador aparece como ele votou em cada uma. Votações secretas (como indicação de autoridades) não mostram o voto de cada um e ficam de fora.</p>
-<div class="votes" id="vl"></div>
+<div class="sec-h"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><h2>As __N21__ leis que dividiram o Congresso</h2></div>
+<p class="intro">As votações mais polêmicas do Senado de 2023 a 2026, escolhidas pela coordenação do Nas Ruas. Datas comemorativas e assuntos de rotina ficam de fora. Na página de cada senador aparece como ele votou em cada uma. Votações secretas (como indicação de autoridades) não mostram o voto de cada um e ficam de fora.</p>
+<details class="leis"><summary><span class="ab">Ver as __N21__ leis</span><span class="fe">Fechar a lista</span></summary><div class="votes" id="vl"></div></details>
 </div></section>
 
 <section class="sheet dark" id="partidos" style="background:var(--navy)"><div class="w">
@@ -589,6 +621,27 @@ const votURL=presURL;
 const propURL=(id,a)=>`${DA}/processo?codigoParlamentarAutor=${id}&dataInicioApresentacao=${a}-01-01&dataFimApresentacao=${a}-12-31`;
 const projURL=id=>SEN(id);
 const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+// ===== foto oficial, contato e minibio (arquivos f/ e perfis.json, montados pelo robô com dados oficiais)
+const av=(d,c)=>`<div class="${c}" aria-hidden="true">${ini(d.n)}<img src="f/${d.id}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>`;
+let PERF=null;
+const REDES=[[/instagram\./i,'Instagram'],[/facebook\.|fb\.com/i,'Facebook'],[/twitter\.com|\/\/(www\.)?x\.com/i,'X (Twitter)'],[/youtube\.|youtu\.be/i,'YouTube'],[/tiktok\./i,'TikTok'],[/threads\./i,'Threads'],[/kwai/i,'Kwai'],[/linkedin\./i,'LinkedIn'],[/flickr\./i,'Flickr'],[/t\.me\//i,'Telegram']];
+const nomeRede=u=>{const f=REDES.find(x=>x[0].test(u));return f?f[1]:u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]};
+async function wirePerfil(d){const box=document.getElementById('pfc');if(!box)return;
+  try{if(!PERF)PERF=await fetch('perfis.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){return}
+  const p=PERF[d.id];if(!p)return;const fem=p.sx==='F';const cargo=fem?'senadora':'senador',art=fem?'a':'o';
+  const lin=[];
+  if(p.em)lin.push(['E-mail do gabinete',`<a href="mailto:${esc(p.em)}">${esc(p.em)}</a>`]);
+  if(p.tel)lin.push(['Telefone',p.tel.split(' / ').map(t=>`<a href="tel:+55${t.replace(/\D/g,'')}">${esc(t)}</a>`).join(' / ')]);
+  if(p.gab)lin.push(['Gabinete em Brasília',esc(p.gab)]);
+  if(p.esc_apoio)lin.push(['Escritório no estado',esc(p.esc_apoio)]);
+  if(p.rs&&p.rs.length)lin.push(['Redes sociais',p.rs.map(u=>A(esc(u),nomeRede(u))).join(' · ')]);
+  if(p.ws)lin.push(['Site',A(esc(p.ws),esc(p.ws.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')))]);
+  const bt=(p.em?`<a href="mailto:${esc(p.em)}">✉ Mandar e-mail</a>`:'')+(p.tel?`<a class="cl" href="tel:+55${p.tel.split(' / ')[0].replace(/\D/g,'')}">☎ Ligar para o gabinete</a>`:'');
+  box.innerHTML=`<h2>Quem é ${esc(d.n)}</h2>${p.bio?`<p class="bio">${esc(p.bio)}</p>`:''}
+   <h3>Fale com ${art} ${cargo}</h3>${bt?`<div class="bt">${bt}</div>`:''}${lin.length?`<dl class="ct">${lin.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}
+   <p class="sm" style="margin-top:12px">Foto, contato e minibio só com dados oficiais: ${`${A(SEN(d.id),'página oficial')} e ${A(DA+'/senador/'+d.id+'.json','dados abertos')} do Senado Federal`}. Se um dado não está lá, ele fica de fora.</p>`;
+  box.hidden=false}
+
 
 // filtros
 const fu=document.getElementById('fu'),fp=document.getElementById('fp'),q=document.getElementById('q');
@@ -598,7 +651,7 @@ let lim=30;
 let ORD='nome';
 function row(d){const nt=d.nt&&d.nt[1];const cu=d.cu?d.cu[1]:0;
   const extra=ORD==='emendas'?`${brlc(d.em?d.em[3]:0)} em emendas pagas`:`custou ${brlc(cu)}`;
-  return `<li class="item"><div class="av" aria-hidden="true">${ini(d.n)}</div><div><a class="nm" href="#d-${d.id}">${esc(d.n)}</a><span class="sm">${N(d.p)}-${d.uf}, ${extra}</span></div><div class="pr"><span class="notab" title="Nota de 0 a 10" style="${nt==null?'':(([[8,'#2f6fdc','#fff'],[6,'#9fd3ff','#071C12'],[4,'#FFDD00','#071C12'],[2,'#ff9a3c','#071C12'],[0,'#d93636','#fff']].find(x=>nt>=x[0]))||[0,'','']).slice(1).map((c,i)=>(i?'color:':'background:')+c).join(';')}">${n1(nt)}</span><br>nota</div></li>`}
+  return `<li class="item">${av(d,'av')}<div><a class="nm" href="#d-${d.id}">${esc(d.n)}</a><span class="sm">${N(d.p)}-${d.uf}, ${extra}</span></div><div class="pr"><span class="notab" title="Nota de 0 a 10" style="${nt==null?'':(([[8,'#2f6fdc','#fff'],[6,'#9fd3ff','#071C12'],[4,'#FFDD00','#071C12'],[2,'#ff9a3c','#071C12'],[0,'#d93636','#fff']].find(x=>nt>=x[0]))||[0,'','']).slice(1).map((c,i)=>(i?'color:':'background:')+c).join(';')}">${n1(nt)}</span><br>nota</div></li>`}
 function list(){const s=norm(q.value.trim());
   const a=L.filter(d=>(!fu.value||d.uf===fu.value)&&(!fp.value||d.p===fp.value)&&(!s||norm(d.n).includes(s))).sort(ORD==='nota'?(x,y)=>((y.nt&&y.nt[1])??-1)-((x.nt&&x.nt[1])??-1):ORD==='custo'?(x,y)=>(y.cu?y.cu[1]:0)-(x.cu?x.cu[1]:0):ORD==='barato'?(x,y)=>((x.nt&&x.nt[9])??1e12)-((y.nt&&y.nt[9])??1e12):ORD==='emendas'?(x,y)=>(y.em?y.em[3]:0)-(x.em?x.em[3]:0):(x,y)=>x.n.localeCompare(y.n,'pt'));
   document.getElementById('cnt').textContent=a.length===1?'1 senador':a.length+' senadores';
@@ -634,7 +687,7 @@ list();
  document.addEventListener('click',e=>{if(!e.target.closest('#pcard')&&!e.target.closest('.seat'))card.hidden=true});}
 // votações
 const dt=s=>s.split('-').reverse().join('/');
-document.getElementById('vl').innerHTML=VOT.map(v=>{const s=100*v[4]/(v[4]+v[5]);return `<div class="vcard"><b>${esc(v[6])}</b><div class="split" role="img" aria-label="${v[4]} votos Sim e ${v[5]} votos Não"><i style="width:${s.toFixed(1)}%"></i></div><div class="splitl"><span>${fmt(v[4])} Sim</span><span>${fmt(v[5])} Não</span></div><div class="vm">${dt(v[1])}, ${A(MAT(v[3]),v[2])}</div></div>`}).join('');
+document.getElementById('vl').innerHTML=VOT.map(v=>{const s=100*v[4]/(v[4]+v[5]);return `<div class="vcard"><b>${esc(v[6])}</b><div class="split" role="img" aria-label="${v[4]} votos Sim e ${v[5]} votos Não"><i style="width:${s.toFixed(1)}%"></i></div><div class="splitl"><span>${fmt(v[4])} Sim</span><span>${fmt(v[5])} Não</span></div><div class="vm">${dt(v[1])}, ${A(MAT(v[3]),v[2])}${v[8]?`, <span class="${v[8]==='rejeitado'?'vres-r':''}">${v[8]}</span>`:''}</div></div>`}).join('');
 
 // partidos
 let F='divididas';
@@ -772,7 +825,7 @@ function comparar(da,db){const box=document.getElementById('cres');
   if(!da||!db){box.innerHTML='<p class="sm">Não achei um dos nomes. Comece a digitar e escolha na lista.</p>';return}
   if(da===db){box.innerHTML='<p class="sm">Escolha dois senadores diferentes.</p>';return}
   const na=da.nt[1],nb=db.nt[1];const wa=na!=null&&(nb==null||na>nb),wb=nb!=null&&(na==null||nb>na);
-  const side=(d,w)=>`<div class="side${w?' win':''}">${w?'<span class="crown">Melhor performance</span>':''}<div class="av" aria-hidden="true">${ini(d.n)}</div><a href="#d-${d.id}">${esc(d.n)}</a><span class="sm">${N(d.p)}-${d.uf}</span><div class="nt">${n1(d.nt[1])}<small> /10</small></div><span class="sm">${d.pos?d.pos+'º de '+RANK.length:'sem nota'}</span></div>`;
+  const side=(d,w)=>`<div class="side${w?' win':''}">${w?'<span class="crown">Melhor performance</span>':''}${av(d,'av')}<a href="#d-${d.id}">${esc(d.n)}</a><span class="sm">${N(d.p)}-${d.uf}</span><div class="nt">${n1(d.nt[1])}<small> /10</small></div><span class="sm">${d.pos?d.pos+'º de '+RANK.length:'sem nota'}</span></div>`;
   const ganhou={a:[],b:[]};
   const rows=CRIT.map(([t,si,ri,f,mm,why])=>{const va=da.nt[ri],vb=db.nt[ri];let w='';
     if(va!=null&&vb!=null&&va!==vb){w=(mm?va>vb:va<vb)?'a':'b';ganhou[w].push(t.toLowerCase())}
@@ -838,7 +891,7 @@ function depPage(d){
   const nmK={fi:'com o próprio partido',pt:'com a maioria do PT',pl:'com a maioria do PL',gv:'com a orientação do Governo'};
   for(const k in nmK)if(d.o[k])outs.push(`votou ${nmK[k]} ${d.o[k]==='abaixo'?'bem menos':'bem mais'} que os colegas do ${N(d.p)} (${f1(d[k])})`);
   ['Propostas de lei','Pedidos de melhoria','Perguntas e cobranças','Homenagens','Outros'].forEach((g,i)=>{if(d.og[i])outs.push(`${g}: ${fmt(d.rs[i+1])}, ${d.og[i]} do comum entre os senadores`)});
-  const n21=d.ov21.filter(Boolean).length;if(n21)outs.push(`votou diferente da maioria do ${N(d.p)} em ${n21} das ${VOT.length} votações que dividiram o plenário`);
+  const n21=d.ov21.filter(Boolean).length;if(n21)outs.push(`votou diferente da maioria do ${N(d.p)} em ${n21} das ${VOT.length} leis que dividiram o Congresso`);
   const presY=ys.map(y=>{const t=y.p+y.aj+y.an;if(!t)return `<div class="yr"><div class="ln"><b>${y.ano}</b><span class="sm">Não estava no mandato nas votações deste ano</span></div></div>`;
     const dots='<i></i>'.repeat(y.p)+'<i class="j"></i>'.repeat(y.aj)+'<i class="n"></i>'.repeat(y.an);
     return `<div class="yr"><div class="ln"><b>${y.ano}${y.ano===2026?' <span class="sm">(até agora)</span>':''} ${y.op?FP:''}</b><span>${A(presURL(d.id,y.ano),y.p)} presente, ${A(presURL(d.id,y.ano),y.aj)} justificada, ${A(presURL(d.id,y.ano),y.an)} sem justificativa</span></div><div class="dots" aria-hidden="true">${dots}</div></div>`}).join('');
@@ -846,8 +899,9 @@ function depPage(d){
   const votes=VOT.map((v,i)=>{const c=d.cod[i]||'-';const o=d.ov21[i];return `<div class="vote${o?' o':''}"><div class="vt">${esc(v[6])}${o?`<br><span class="fp">diferente da maioria do ${N(d.p)}</span>`:''}</div><span class="tag t${c}">${lab[c]}</span><div class="vm">${dt(v[1])}, ${A(MAT(v[3]),v[2])}, ${A(votURL(d.id,v[1].slice(0,4)),'ver nos dados do Senado')}</div></div>`}).join('');
   const al=(k,t)=>{const v=d[k];if(v==null)return '';const o=d.o[k];return `<div class="ln"><span>${t} ${o?FP:''}</span>${A(SRC,f1(v))}</div><div class="bar${o?' o':''}"><i style="width:${v}%"></i></div>`};
   return `<div class="dhero"><div class="w"><a class="back" href="#busca">← Todos os senadores</a>
-  <div class="fig"><div class="head"><div class="bigav" aria-hidden="true">${ini(d.n)}</div><div><h1>${esc(d.n)}</h1><div class="tagp"><span>${N(d.p)}</span><span>${UFN[d.uf]||d.uf}</span>${A(SEN(d.id),'Página oficial')}</div></div></div>${money}${stats}</div></div></div>
+  <div class="fig"><div class="head">${av(d,'bigav')}<div><h1>${esc(d.n)}</h1><div class="tagp"><span>${N(d.p)}</span><span>${UFN[d.uf]||d.uf}</span>${A(SEN(d.id),'Página oficial')}</div></div></div>${money}${stats}</div></div></div>
   <div class="sheet depbody"><div class="w">
+  <div class="card" id="pfc" hidden></div>
   ${outs.length?`<div class="fpnote"><div><b>O que sai do padrão neste senador</b><ul>${outs.map(o=>'<li>'+esc(o)+'</li>').join('')}</ul><a href="#padrao">Como definimos "fora do padrão"</a></div></div>`:`<div class="fpnote"><div>Nenhum número deste senador sai do padrão. <a href="#padrao">Como definimos</a></div></div>`}
   ${notaCard}<div class="card" id="nrvc" hidden></div>${custoCard}<div class="card" id="mesc" hidden></div>${emdCard}<div class="card" id="ultv" hidden></div>
   <div class="card"><h2>Presença nas votações</h2><p class="why">Cada bolinha é uma votação nominal do plenário. <span class="keyd"><i></i>presente</span><span class="keyd"><i class="j"></i>ausência justificada</span><span class="keyd"><i class="n"></i>ausência sem justificativa</span><br>Toque no número para ver os dados oficiais do Senado.</p>${presY}</div>
@@ -856,7 +910,7 @@ function depPage(d){
   <p style="margin-top:14px">Projetos de lei, de lei complementar, de emenda à Constituição e de decreto legislativo (2023 a 2026), como autor ou coautor: <b>${fmt(d.pj)}</b></p></div>
   <div class="card" id="pc"><h2>Propostas separadas por grupo</h2><p class="why">${fmt(d.rs.slice(1,6).reduce((a,b)=>a+b,0))} propostas de 2023 a 2026 em que ele é autor ou coautor. Toque em um grupo para ler uma por uma. <a href="#regra">Como separamos</a></p>
   ${GR.map(([k,t,ds],i)=>`<details class="grp" data-g="${k}"><summary><b>${t}</b><span class="n">${fmt(d.rs[1+i])}${d.og[i]?'<br>'+FP:''}</span><span class="d">${ds}</span></summary><div class="gb">Carregando…</div></details>`).join('')}</div>
-  <div class="card"><h2>Como votou nas ${VOT.length} votações que dividiram o plenário</h2><p class="why">Votações nominais abertas de projetos e PECs em 2025 e 2026 em que o lado que perdeu teve pelo menos 20% dos votos. Em azul, quando ele votou diferente da maioria do partido atual dele.${(()=>{let a=0,t=0;VOT.forEach((_,i)=>{const c=d.cod[i],m=MAJ[d.p]&&MAJ[d.p][i];if(!m||!c)return;const mine=c==='S'?'S':(c==='N'||c==='O')?'N':null;if(!mine)return;t++;if(mine===m)a++});return t?` <b>Fidelidade partidária:</b> acompanhou a maioria do ${N(d.p)} em ${a} de ${t} dessas votações em que votou Sim ou Não (${Math.round(100*a/t)}%).`:''})()}</p>${votes}</div>
+  <div class="card"><h2>Como votou nas ${VOT.length} leis que dividiram o Congresso</h2><p class="why">As votações mais polêmicas do Senado de 2023 a 2026, escolhidas pela coordenação do Nas Ruas. Em azul, quando ele votou diferente da maioria do partido atual dele.${(()=>{let a=0,t=0;VOT.forEach((_,i)=>{const c=d.cod[i],m=MAJ[d.p]&&MAJ[d.p][i];if(!m||!c)return;const mine=c==='S'?'S':(c==='N'||c==='O')?'N':null;if(!mine)return;t++;if(mine===m)a++});return t?` <b>Fidelidade partidária:</b> acompanhou a maioria do ${N(d.p)} em ${a} de ${t} dessas votações em que votou Sim ou Não (${Math.round(100*a/t)}%).`:''})()}</p><details class="leis"><summary><span class="ab">Ver os votos, lei por lei</span><span class="fe">Fechar</span></summary>${votes}</details></div>
   <div class="card"><h2>Com quem votou do mesmo lado</h2><p class="why">De 2023 a 2026, nas votações nominais abertas do plenário em que ele votou Sim ou Não. Em azul, quando o número sai do padrão entre os colegas do ${N(d.p)}.</p>
   ${al('fi','Com o próprio partido')}${d.p!=='PT'?al('pt','Com a maioria do PT'):''}${d.p!=='PL'?al('pl','Com a maioria do PL'):''}${al('gv','Com a orientação do Governo')}
   <p class="sm">Registros nas votações: ${A(SRC,fmt(d.S))} Sim, ${A(SRC,fmt(d.No))} Não e ${A(SRC,fmt(d.A))} outros (abstenção, voto secreto, presença sem voto, presidência e ausências)</p></div>
@@ -866,12 +920,18 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#custo"]
 function route(){const m=location.hash.match(/^#d-(\d+)$/);const d=m&&L.find(x=>x.id==m[1]);
   const mc=location.hash.match(/^#c-(\d+)-(\d+)$/);
   if(mc){const a=L.find(x=>x.id==mc[1]),b=L.find(x=>x.id==mc[2]);dep.hidden=true;home.hidden=false;if(a)document.getElementById('ca').value=lbl(a);if(b)document.getElementById('cb').value=lbl(b);comparar(a,b);document.getElementById('comparar').scrollIntoView();return}
-  if(d){dep.innerHTML=depPage(d);wireGroups(d);wireEm(d);wireExtra(d);wireNR(d);home.hidden=true;dep.hidden=false;window.scrollTo(0,0);document.title=d.n+' · Radar NasRuas Senado'}
+  if(d){dep.innerHTML=depPage(d);wireGroups(d);wireEm(d);wireExtra(d);wireNR(d);wirePerfil(d);home.hidden=true;dep.hidden=false;window.scrollTo(0,0);document.title=d.n+' · Radar NasRuas Senado'}
   else{dep.hidden=true;home.hidden=false;document.title='Radar NasRuas Senado';if(location.hash&&!location.hash.startsWith('#d-')){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}}}
 // ===== custômetro: equivalências (valores oficiais de 2026)
 try{if(CAM&&CAM.pago){const v=CAM.pago,SM=1621,MER=0.57,PNAE=6.7e9;const mi=x=>x>=1e6?(x/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' milhões':Math.round(x).toLocaleString('pt-BR');
  document.getElementById('equiv').innerHTML=`<div><b>${mi(v/SM)}</b><span>salários mínimos de R$ 1.621</span></div><div><b>${mi(v/(MER*200))}</b><span>alunos com merenda federal o ano letivo inteiro</span></div><div><b>${n1(100*v/PNAE)}%</b><span>de toda a verba federal da merenda escolar de 2026</span></div><div><b>${mi(v/292600)}</b><span>ambulâncias novas do Samu 192 (R$ 292,6 mil cada)</span></div>`;
  document.getElementById('equivnota').innerHTML='Conta feita com o valor oficial pago pelo Senado em '+CAM.ano+'. Referências: salário mínimo de R$ 1.621 (Decreto 12.797/2025); merenda federal de R$ 0,57 por aluno do ensino fundamental e médio por dia, em 200 dias letivos, e R$ 6,7 bilhões do PNAE em 2026 (Resolução CD/FNDE nº 1/2026); ambulância padrão Samu 192, furgão sem equipamentos, R$ 292.600 por unidade (Ministério da Saúde, Contrato nº 330/2025).'}}catch(e){}
+// ===== barra animada: o gasto do ano em coisas do dia a dia (referências oficiais na nota abaixo do quadro)
+try{if(CAM&&CAM.pago){const v=CAM.pago,CESTA=951.37,SM=1621;const mi=x=>x>=1e6?(x/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' milhões':Math.round(x).toLocaleString('pt-BR');
+ const md=x=>mi(x)+(x>=1e6?' de':'');const F=[`Com o que o Senado gastou em ${CAM.ano} daria para comprar ${md(v/CESTA)} cestas básicas`,`ou pagar ${md(v/SM)} salários mínimos`,`ou comprar ${md(v/292600)} ambulâncias do Samu`,`ou dar merenda a ${md(v/(0.57*200))} alunos o ano inteiro`];
+ const h=F.map(s=>`<span>${s}</span>`).join('');document.getElementById('cmq').innerHTML=h+h;document.getElementById('cmqw').hidden=false;
+ const n=document.getElementById('equivnota');if(n)n.innerHTML+=' Cesta básica: R$ 951,37, a de São Paulo, a mais cara do país (DIEESE, outubro de 2026, <a href="https://www.dieese.org.br/cesta/" target="_blank" rel="noopener">fonte</a>).'}}catch(e){}
+
 // ===== ficha: gasto mês a mês e últimas votações (arquivos g/ e u/)
 async function wireExtra(d){const k=d.id%64;
  const get=async(dir)=>{try{const r=await fetch(dir+'/'+k+'.json');if(!r.ok)return null;const j=await r.json();return j[d.id]||null}catch(e){return null}};

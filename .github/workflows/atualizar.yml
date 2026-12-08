@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas==2.2.3 requests==2.32.3
+      - run: pip install pandas==2.2.3 requests==2.32.3 pillow==11.3.0
       - name: Coletar, calcular e conferir
         run: |
           mkdir -p teste

@@ -224,6 +224,15 @@ def carregar_posicoes():
     return c
 
 
+def carregar_polemicas():
+    """Lista escolhida à mão das leis que dividiram o Congresso (robo/leis_polemicas.json). Vazia = regra automática."""
+    try:
+        c = json.load(open(os.path.join(RAIZ, "robo", "leis_polemicas.json"), encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    return [v for v in c.get("votacoes", []) if v.get("id") and v.get("titulo")]
+
+
 def nota_nasruas(NOTA, ALIN, cfg, EQ=None):
     """Nota Nas Ruas: alinhamento (0-10 pela % de votos iguais à posição do movimento) + custo, mérito e presença
     (as mesmas notas de 0 a 10 por posição entre os colegas). Devolve {id: [nota, alinhamento%, n_votacoes]}."""
@@ -436,8 +445,24 @@ def calcular_votacoes(V, O, sens):
             continue
         s, n = sim_nao[i]
         sel.append([i, data[i], ident.split(" (")[0], int(v.get("codigoMateria") or 0), s, n,
-                    cortar(v.get("ementa") or desc, 220), cortar(desc, 160)])
+                    cortar(v.get("ementa") or desc, 220), cortar(desc, 160), ""])
     sel = sel[:24]
+    # lista escolhida à mão (leis polêmicas): se existir, substitui a regra automática
+    POL = carregar_polemicas()
+    if POL:
+        sel = []
+        for it in POL:
+            i = it["id"]
+            if i not in by_id or i not in sim_nao:
+                log(f"  lei polêmica {i} ({it.get('sigla')}) não está entre as votações abertas do Senado: fica de fora")
+                continue
+            v = by_id[i]
+            desc = v.get("descricaoVotacao") or ""
+            s, n = sim_nao[i]
+            res = {"A": "aprovado", "R": "rejeitado"}.get(str(v.get("resultadoVotacao") or "").upper()[:1], "")
+            sel.append([i, data[i], it.get("sigla") or (v.get("identificacao") or "").split(" (")[0], int(v.get("codigoMateria") or 0), s, n,
+                        it["titulo"], cortar(desc, 160), res])
+        sel.sort(key=lambda v: v[1], reverse=True)
     placar = []
     for v in sel:
         vv = by_id[v[0]]
@@ -998,6 +1023,9 @@ def main():
         import paginas_seo
         npag = paginas_seo.gerar(saida, "senado", DEPS, NOTA, CU, EMD, NR, atual["data"], sv.get("det"))
         log(f"  páginas de busca: {npag} perfis + lista + sitemap")
+        # foto oficial, contato e minibio de cada parlamentar (perfis.json e f/), só com dados oficiais
+        import perfis
+        perfis.gerar(saida, [d["id"] for d in sens], SITE_URL, log)
         # lista resumida para a entrada unificada do Radar Nas Ruas (www.nasruas.com.br/radar/)
         ntm = {r[0]: r for r in NOTA}
         lista = {"casa": "senado", "data": atual["data"], "custo_total": sc.get("custo_total"),
