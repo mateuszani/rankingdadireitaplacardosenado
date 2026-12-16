@@ -51,16 +51,16 @@ def _page(title, desc, canon, body, ld, base_radar, nome_casa):
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta name="robots" content="index,follow"><meta name="theme-color" content="#071C12"><link rel="icon" href="{SITE}/img/logo-cor.png">
-<meta property="og:type" content="profile"><meta property="og:site_name" content="Movimento Nas Ruas"><meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="profile"><meta property="og:site_name" content="Movimento NasRuas"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{SITE}/img/og-nasruas.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 {"".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)}
 </head><body><div class="f"></div>
-<header><a href="{SITE}/"><img src="{SITE}/img/logo-branca.png" alt="Movimento Nas Ruas"></a><nav><a href="{SITE}/radar/">Radar do Congresso</a><a href="{base_radar}">{nome_casa}</a><a href="{SITE}/participe/">Participe</a></nav></header>
+<header><a href="{SITE}/"><img src="{SITE}/img/logo-branca.png" alt="Movimento NasRuas"></a><nav><a href="{SITE}/radar/">Radar do Congresso</a><a href="{base_radar}">{nome_casa}</a><a href="{SITE}/participe/">Participe</a></nav></header>
 <main>{body}</main>
-<footer>Radar Nas Ruas, do Movimento Nas Ruas. Dados oficiais públicos; a Nota Nas Ruas segue uma regra pública e igual para todos, que inclui o alinhamento com as posições do movimento em votações escolhidas pela coordenação. <a href="{base_radar}#nota">Como a nota é calculada</a>.</footer>
+<footer>Radar NasRuas, do Movimento NasRuas. Dados oficiais públicos; a Nota NasRuas segue uma regra pública e igual para todos, que inclui o alinhamento com as posições do movimento em votações escolhidas pela coordenação. <a href="{base_radar}#nota">Como a nota é calculada</a>.</footer>
 </body></html>"""
 
 
@@ -98,13 +98,13 @@ def gerar(saida, casa, DEPS, NOTA, CU, EMD, NR, data, det=None):
         custo = cum.get(i, [i, None])[1]
         pago = emm.get(i, [i, 0, 0, 0])[3] if i in emm else None
         ufn = UFN.get(uf, uf)
-        title = f"{nome} ({part}-{uf}): nota, votos, presença e gastos | Radar Nas Ruas"
-        desc = (f"{cargo} {nome} ({part}-{uf}): Nota Nas Ruas {n1(nota)} de 10"
+        title = f"{nome} ({part}-{uf}): nota, votos, presença e gastos | Radar NasRuas"
+        desc = (f"{cargo} {nome} ({part}-{uf}): Nota NasRuas {n1(nota)} de 10"
                 + (f", {pos[i]}º de {len(rank)}" if i in pos else "")
                 + f". Veja como vota, presença no plenário, custo do mandato e emendas, com dados oficiais {da_casa}.")
-        cards = [f'<div class="c"><b>{n1(nota)}</b><span>Nota Nas Ruas de 0 a 10' + (f" · {pos[i]}º de {len(rank)}" if i in pos else "") + "</span></div>"]
+        cards = [f'<div class="c"><b>{n1(nota)}</b><span>Nota NasRuas de 0 a 10' + (f" · {pos[i]}º de {len(rank)}" if i in pos else "") + "</span></div>"]
         if a and a[0] is not None:
-            cards.append(f'<div class="c"><b>{n1(a[0])}%</b><span>alinhamento com o Nas Ruas em {a[1]} votações acompanhadas</span></div>')
+            cards.append(f'<div class="c"><b>{n1(a[0])}%</b><span>alinhamento com o NasRuas em {a[1]} votações acompanhadas</span></div>')
         if nt and nt[6] is not None:
             cards.append(f'<div class="c"><b>{n1(nt[6])}%</b><span>presença {"no plenário" if cam else "nas votações"}</span></div>')
         if custo:
@@ -124,9 +124,9 @@ def gerar(saida, casa, DEPS, NOTA, CU, EMD, NR, data, det=None):
                 meu = dd[v[0]]
                 ok = meu == v[4]
                 itens.append(f'<div class="v {"ok" if ok else "no"}"><div class="sm">{"/".join(v[1].split("-")[::-1])}{" · " + E(v[2]) if v[2] else ""}</div>'
-                             f'<div>{E(v[3] or "Votação nominal")}</div><div class="sm">Votou: <b>{lab.get(meu, E(meu))}</b> · Nas Ruas orientou: <b>{"Sim" if v[4] == "S" else "Não"}</b> · {"alinhado" if ok else "não alinhado"}</div></div>')
+                             f'<div>{E(v[3] or "Votação nominal")}</div><div class="sm">Votou: <b>{lab.get(meu, E(meu))}</b> · NasRuas orientou: <b>{"Sim" if v[4] == "S" else "Não"}</b> · {"alinhado" if ok else "não alinhado"}</div></div>')
             if itens:
-                votos = f"<h2>Como votou nas pautas do Nas Ruas</h2>{''.join(itens)}"
+                votos = f"<h2>Como votou nas pautas do NasRuas</h2>{''.join(itens)}"
         body = (f'<p class="sm"><a href="{SITE}/radar/">Radar</a> › <a href="{base}{pasta}/">{cargo_pl.capitalize()}</a> › <a href="{SITE}/radar/#uf-{uf}">{E(ufn)}</a></p>'
                 f"<h1>{E(nome)}</h1><p class=\"sub\">{cargo} · {E(part)} · {E(ufn)}</p>"
                 f'<div class="g">{"".join(cards)}</div>'
@@ -138,7 +138,7 @@ def gerar(saida, casa, DEPS, NOTA, CU, EMD, NR, data, det=None):
                "affiliation": {"@type": "Organization", "name": part}, "workLocation": {"@type": "Place", "name": f"{nome_casa}, Brasília"},
                "homeLocation": {"@type": "AdministrativeArea", "name": ufn}, "url": url},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                  {"@type": "ListItem", "position": 1, "name": "Radar Nas Ruas", "item": f"{SITE}/radar/"},
+                  {"@type": "ListItem", "position": 1, "name": "Radar NasRuas", "item": f"{SITE}/radar/"},
                   {"@type": "ListItem", "position": 2, "name": cargo_pl.capitalize(), "item": f"{base}{pasta}/"},
                   {"@type": "ListItem", "position": 3, "name": nome, "item": url}]}]
         dirp = os.path.join(saida, pasta, sl)
@@ -149,16 +149,16 @@ def gerar(saida, casa, DEPS, NOTA, CU, EMD, NR, data, det=None):
     por_uf = {}
     for l in links:
         por_uf.setdefault(l[2], []).append(l)
-    corpo = [f"<h1>Todos os {cargo_pl}</h1><p class=\"sub\">Nota Nas Ruas, partido e estado de cada um dos {len(links)} {cargo_pl}, com dados oficiais atualizados em {E(data)}.</p>"]
+    corpo = [f"<h1>Todos os {cargo_pl}</h1><p class=\"sub\">Nota NasRuas, partido e estado de cada um dos {len(links)} {cargo_pl}, com dados oficiais atualizados em {E(data)}.</p>"]
     for uf in sorted(por_uf, key=lambda u: UFN.get(u, u)):
         rows = "".join(f'<tr><td><a href="{l[5]}">{E(l[0])}</a></td><td>{E(l[1])}</td><td>{n1(l[3])}</td></tr>'
                        for l in sorted(por_uf[uf], key=lambda l: (l[3] is None, -(l[3] or 0))))
         corpo.append(f'<h2>{E(UFN.get(uf, uf))}</h2><table><thead><tr><th>Nome</th><th>Partido</th><th>Nota</th></tr></thead><tbody>{rows}</tbody></table>')
-    lt = f"Todos os {cargo_pl}: nota, partido e estado | Radar Nas Ruas"
+    lt = f"Todos os {cargo_pl}: nota, partido e estado | Radar NasRuas"
     ld_list = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": lt, "url": f"{base}{pasta}/"}]
     os.makedirs(os.path.join(saida, pasta), exist_ok=True)
     open(os.path.join(saida, pasta, "index.html"), "w", encoding="utf-8").write(
-        _page(lt, f"Lista de todos os {cargo_pl} com a Nota Nas Ruas, o partido e o estado. Dados oficiais {da_casa}.", f"{base}{pasta}/",
+        _page(lt, f"Lista de todos os {cargo_pl} com a Nota NasRuas, o partido e o estado. Dados oficiais {da_casa}.", f"{base}{pasta}/",
               "".join(corpo), ld_list, base, nome_casa))
     hoje = str(data)
     try:
