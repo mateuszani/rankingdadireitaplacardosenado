@@ -374,7 +374,7 @@ details.leis[open]>summary .ab{display:none}details.leis:not([open])>summary .fe
 
 /* barra animada de comparações (mesmo estilo da barra da home do NasRuas) */
 .cmq{background:var(--gold);color:var(--navy);overflow:hidden;white-space:nowrap;padding:14px 0;margin:18px calc(50% - 50vw) 6px;transform:rotate(-1.2deg)}
-.cmq div{display:inline-flex;gap:36px;animation:cmq 60s linear infinite;font:900 clamp(17px,2.4vw,26px) var(--f);text-transform:uppercase}
+.cmq div{display:inline-flex;gap:36px;animation:cmq 80s linear infinite;font:900 clamp(17px,2.4vw,26px) var(--f);text-transform:uppercase}
 .cmq span::after{content:"★";margin-left:36px}
 @keyframes cmq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.cmq div{animation-duration:240s}}
@@ -430,9 +430,7 @@ details.leis[open]>summary .ab{display:none}details.leis:not([open])>summary .fe
 <p class="intro">Quanto o Senado Federal já pagou neste ano com dinheiro dos impostos: salários, servidores, aposentadorias, gabinetes, prédios, contratos e todo o resto. O velocímetro mostra a velocidade do gasto, em reais por segundo.</p>
 <div class="gauge" id="gauge"></div>
 <div class="speed" id="speed"></div>
-<div class="cmq" id="cmqw" aria-hidden="true" hidden><div id="cmq"></div></div>
-<h3 style="margin:22px 0 4px;font:800 18px var(--f);color:var(--paper)">Com esse dinheiro daria para pagar</h3>
-<div class="speed" id="equiv"></div>
+<div class="cmq" id="cmqw" role="marquee" hidden><div id="cmq" aria-hidden="true"></div></div>
 <p class="sm" id="equivnota" style="margin-top:8px"></p>
 <p class="sm" style="margin-top:14px" id="camnota"></p>
 </div></section>
@@ -946,12 +944,11 @@ function route(){const m=location.hash.match(/^#d-(\d+)$/);const d=m&&L.find(x=>
   else{dep.hidden=true;home.hidden=false;document.title='Radar NasRuas Senado';if(location.hash&&!location.hash.startsWith('#d-')){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}}}
 // ===== custômetro: equivalências (valores oficiais de 2026)
 try{if(CAM&&CAM.pago){const v=CAM.pago,SM=1621,MER=0.57,PNAE=6.7e9;const mi=x=>x>=1e6?(x/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' milhões':Math.round(x).toLocaleString('pt-BR');
- document.getElementById('equiv').innerHTML=`<div><b>${mi(v/SM)}</b><span>salários mínimos de R$ 1.621</span></div><div><b>${mi(v/(MER*200))}</b><span>alunos com merenda federal o ano letivo inteiro</span></div><div><b>${n1(100*v/PNAE)}%</b><span>de toda a verba federal da merenda escolar de 2026</span></div><div><b>${mi(v/292600)}</b><span>ambulâncias novas do Samu 192 (R$ 292,6 mil cada)</span></div>`;
- document.getElementById('equivnota').innerHTML='Conta feita com o valor oficial pago pelo Senado em '+CAM.ano+'. Referências: salário mínimo de R$ 1.621 (Decreto 12.797/2025); merenda federal de R$ 0,57 por aluno do ensino fundamental e médio por dia, em 200 dias letivos, e R$ 6,7 bilhões do PNAE em 2026 (Resolução CD/FNDE nº 1/2026); ambulância padrão Samu 192, furgão sem equipamentos, R$ 292.600 por unidade (Ministério da Saúde, Contrato nº 330/2025).'}}catch(e){}
+ document.getElementById('equivnota').innerHTML='Faixa amarela: conta feita com o valor oficial pago pelo Senado em '+CAM.ano+'. Referências: salário mínimo de R$ 1.621 (Decreto 12.797/2025); merenda federal de R$ 0,57 por aluno do ensino fundamental e médio por dia, em 200 dias letivos, e R$ 6,7 bilhões do PNAE em 2026 (Resolução CD/FNDE nº 1/2026); ambulância padrão Samu 192, furgão sem equipamentos, R$ 292.600 por unidade (Ministério da Saúde, Contrato nº 330/2025).'}}catch(e){}
 // ===== barra animada: o gasto do ano em coisas do dia a dia (referências oficiais na nota abaixo do quadro)
 try{if(CAM&&CAM.pago){const v=CAM.pago,CESTA=951.37,SM=1621;const mi=x=>x>=1e6?(x/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' milhões':Math.round(x).toLocaleString('pt-BR');
- const md=x=>mi(x)+(x>=1e6?' de':'');const F=[`Com o que o Senado gastou em ${CAM.ano} daria para comprar ${md(v/CESTA)} cestas básicas`,`ou pagar ${md(v/SM)} salários mínimos`,`ou comprar ${md(v/292600)} ambulâncias do Samu`,`ou dar merenda a ${md(v/(0.57*200))} alunos o ano inteiro`];
- const h=F.map(s=>`<span>${s}</span>`).join('');document.getElementById('cmq').innerHTML=h+h;document.getElementById('cmqw').hidden=false;
+ const md=x=>mi(x)+(x>=1e6?' de':'');const pn=v/6.7e9;const F=[`Com o que o Senado gastou em ${CAM.ano} daria para comprar ${md(v/CESTA)} cestas básicas`,`ou pagar ${md(v/SM)} salários mínimos`,`ou comprar ${md(v/292600)} ambulâncias do Samu`,`ou dar merenda a ${md(v/(0.57*200))} alunos o ano inteiro`,pn>=1?`ou pagar ${pn.toLocaleString('pt-BR',{maximumFractionDigits:1})} vezes toda a merenda escolar federal do ano`:`ou pagar ${Math.round(100*pn)}% de toda a merenda escolar federal do ano`];
+ const h=F.map(s=>`<span>${s}</span>`).join('');document.getElementById('cmq').innerHTML=h+h;const w=document.getElementById('cmqw');w.setAttribute('aria-label',F.join(', ')+'.');w.hidden=false;
  const n=document.getElementById('equivnota');if(n)n.innerHTML+=' Cesta básica: R$ 951,37, a de São Paulo, a mais cara do país (DIEESE, outubro de 2026, <a href="https://www.dieese.org.br/cesta/" target="_blank" rel="noopener">fonte</a>).'}}catch(e){}
 
 // ===== ficha: gasto mês a mês e últimas votações (arquivos g/ e u/)
