@@ -396,6 +396,13 @@ details.leis[open]>summary .ab{display:none}details.leis:not([open])>summary .fe
 .grpbox .grp[open]{background:#fff;box-shadow:inset 0 0 0 2px var(--line);border-radius:var(--r2)}
 .grpbox .grp[open]>summary{border-radius:var(--r2) var(--r2) 0 0;border-bottom:0}
 .grpbox .gd{margin:12px 14px 0;font-size:14px;color:var(--mut)}
+.nrf{font:800 clamp(17px,2.6vw,22px)/1.35 var(--f);background:var(--navy);color:var(--paper);border-radius:14px;padding:16px 18px;margin:12px 0}
+.nrf b{color:var(--gold2)}
+.nrt{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:15px}.nrt{table-layout:auto}.nrt th,.nrt td{white-space:normal;word-break:normal;overflow-wrap:break-word;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.nrt td:nth-child(2),.nrt th:nth-child(2){white-space:nowrap}.nrt th{font:700 13px var(--f);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.nrpos{display:inline-block;min-width:44px;text-align:center;font:800 13px var(--f);border-radius:999px;padding:4px 10px;color:#fff}
+.nrpos.S{background:#009639}.nrpos.N{background:#c62828}
+.nrtema{font:700 12px var(--f);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -534,7 +541,9 @@ details.leis[open]>summary .ab{display:none}details.leis:not([open])>summary .fe
 
 <section class="sheet white" id="nota"><div class="w">
 <div class="sec-h"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><h2>Como a nota é calculada</h2></div>
-<p class="intro">A nota vai de 0 a 10 e usa a mesma regra para todos os 81 senadores. Ela junta quatro números oficiais. Em cada um, o senador ganha uma nota de 0 a 10 conforme a posição dele entre todos: 10 é o melhor de todos, 0 o pior, 5 fica no meio. A nota final é a média das quatro.</p><div id="nrnota"></div>
+<p class="intro">A Nota Nas Ruas vai de 0 a 10 e usa a mesma conta para todos os senadores. Tudo vem de dados oficiais, e cada votação que conta está listada aqui embaixo com a posição do movimento.</p><div id="nrnota"></div>
+<h3 style="margin-top:22px">As partes técnicas: presença, leis e custo</h3>
+<p>Em cada uma, o senador ganha uma nota de 0 a 10 conforme a posição dele entre todos os colegas: 10 é o melhor de todos, 0 o pior, 5 fica no meio.</p>
 <ul class="rule groups">
 <li data-i="1"><span><b>Presença nas votações.</b> Em quantas votações nominais do plenário ele estava presente (votou, registrou presença ou presidia), de 2023 a 2026, sobre quantas houve enquanto estava no mandato. O Senado não publica a lista de presença das sessões em dados abertos, então usamos as votações. Mais é melhor.</span></li>
 <li data-i="2"><span><b>Participação nas votações.</b> Em quantas votações nominais ele de fato votou (Sim, Não, Abstenção ou voto secreto), sobre quantas houve enquanto estava no mandato. Mais é melhor.</span></li>
@@ -542,7 +551,7 @@ details.leis[open]>summary .ab{display:none}details.leis:not([open])>summary .fe
 <li data-i="4"><span><b>Custo por mês.</b> Cota parlamentar (CEAPS) mais os outros gastos ligados ao gabinete que o Senado publica por senador (diárias, correios, passagens e materiais), dividido pelos meses de mandato. Menos é melhor.</span></li>
 </ul>
 <p>Quem esteve pouco tempo no mandato (menos de 20 votações nominais ou menos de 3 meses de exercício) fica sem nota naquele critério, e a média usa só os outros.</p>
-<div class="warn"><p style="margin:0"><b>A nota é uma conta, não um juízo sobre a pessoa.</b> Ela mede só o que dá para medir com dados oficiais. Não mede a qualidade dos projetos, as posições políticas, o trabalho nas comissões nem o atendimento ao eleitor. Use junto com o resto da página.</p></div>
+<div class="warn"><p style="margin:0"><b>A nota é uma conta, não um juízo sobre a pessoa.</b> Ela mede só o que dá para medir com dados oficiais. Não mede a qualidade dos projetos, o trabalho nas comissões nem o atendimento ao eleitor. Use junto com o resto da página.</p></div>
 <h3 style="margin-top:22px">O custo do mandato</h3>
 <p><b>Salário:</b> o subsídio mensal fixado no Decreto Legislativo 172/2022, o mesmo dos deputados (R$ 39.293,32 até março de 2023; R$ 41.650,92 de abril de 2023; R$ 44.008,52 de fevereiro de 2024; R$ 46.366,19 de fevereiro de 2025), contado em cada mês em que o senador esteve em exercício, segundo os períodos de exercício publicados pelo Senado. <b>Cota parlamentar (CEAPS):</b> soma dos reembolsos publicados pelo Senado, nota por nota. <b>Outros gastos do gabinete:</b> diárias de viagens oficiais, correios, passagens compradas pelo Senado e materiais, como o Senado publica para cada senador. Ficam de fora, porque o Senado não publica o valor por senador: os salários dos servidores do gabinete e dos escritórios de apoio (mostramos quantas pessoas trabalham com ele), imóvel funcional, auxílio-moradia, plano de saúde, previdência e 13º. Por isso o custo real é maior do que o mostrado.</p>
 <p><b>Custômetro:</b> o valor oficial pago pelo Senado no ano (despesas pagas mais restos a pagar pagos), da página de execução orçamentária da Transparência do Senado, lido pelo robô todo dia. Entre uma leitura e outra, o contador avança no ritmo médio de gasto do ano, por isso o número que corre na tela é uma estimativa. O velocímetro mostra esse ritmo em reais por segundo.</p>
@@ -972,7 +981,27 @@ async function wireExtra(d){const k=d.id%64;
   ub.innerHTML=`<h2>Últimas votações no plenário</h2><p class="why">As ${u.length} votações abertas mais recentes do plenário com registro dele, com o resultado. Inclui requerimentos, emendas e destaques, além dos projetos. Votações secretas não aparecem.</p>
    <div style="display:grid;gap:8px;margin-top:10px">${u.map(v=>{const c=cor[v[2]]||['#e5e1d6','#071C12'];const tt=v[3]+v[4];return `<div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.035)"><div><span class="sm">${dtf(v[0])}</span><div style="font-size:14px;line-height:1.35">${esc(v[1]||'Votação nominal')}</div>${tt?`<span class="sm">Plenário: ${fmt(v[3])} Sim × ${fmt(v[4])} Não</span>`:''}</div><span style="background:${c[0]};color:${c[1]};font-weight:800;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap">${esc(v[2])}</span></div>`}).join('')}</div>`;ub.hidden=false}}
 // ===== nota NasRuas (quando a coordenação ativar as posições do movimento)
-try{if(NR){const b=document.getElementById('nrnota');if(b){const P=x=>Math.round(100*NR.pesos[x])+'%';b.innerHTML=`<div class="card" style="margin:14px 0;border:2px solid #009639"><h3 style="margin:0 0 6px">Nota NasRuas</h3><p>Esta é a nota em uso no site. Ela soma quatro partes: <b>alinhamento com o NasRuas (${P('alinhamento')})</b>, custo do mandato (${P('custo')}), leis que avançaram (${P('merito')}) e presença (${P('presenca')})${NR.pesos.emendas?`, mais qualidade das emendas (${P('emendas')})`:''}. O alinhamento é a parte, de 0 a 10, das ${NR.n} votações escolhidas pela coordenação do movimento em que o parlamentar votou igual à posição do NasRuas; faltar, se abster ou obstruir conta como não alinhado, e só entram as votações do período em que ele estava votando. Contam todas as votações marcadas do período do mandato, sem exceção: o parlamentar está lá para votar.${NR.pesos.emendas?` A qualidade das emendas, de 0 a 10, é a parte do dinheiro de emendas já pago que foi para saúde, segurança pública, educação ou infraestrutura com destino identificado; emenda Pix (transferência especial, sem plano de trabalho) não conta. Quem não teve emenda paga no período fica sem essa parte, e o peso dela é dividido entre as outras.`:''} Custo, leis que avançaram e presença seguem a regra explicada abaixo.</p></div>`}}}catch(e){}
+// ===== metodologia: fórmula, partes e lista das votações que contam (estilo "critérios e metodologia")
+try{if(NR){const b=document.getElementById('nrnota');if(b){const P=x=>Math.round(100*(NR.pesos[x]||0));
+ const L=[['alinhamento','Alinhamento com o Nas Ruas',`Parte, de 0 a 10, das ${NR.n} votações abaixo em que votou igual à posição do movimento. Faltar, se abster ou obstruir conta como não alinhado. Só contam as votações do período em que estava no mandato.`],
+  ['custo','Custo do mandato','Cota parlamentar mais verba de gabinete por mês, comparada com a dos colegas. Gastar menos é melhor.'],
+  ['merito','Leis que avançaram','Projetos de que é autor principal e que viraram lei ou foram aprovados na Casa, comparados com os dos colegas.'],
+  ['presenca','Presença','Presença nas sessões de votação e participação nas votações nominais, comparadas com as dos colegas.'],
+  ['emendas','Qualidade das emendas','Parte do dinheiro de emendas já pago que foi para saúde, segurança pública, educação ou infraestrutura com destino identificado. Emenda Pix não conta. Sem emenda paga, essa parte sai e o peso vai para as outras.']].filter(x=>NR.pesos[x[0]]);
+ const TEMAS={'anticorrupção':'Anticorrupção','segurança':'Segurança','economia':'Economia e impostos','valores':'Valores e liberdades','':'Outras'};
+ const dt=x=>x?x.slice(8,10)+'/'+x.slice(5,7)+'/'+x.slice(0,4):'';const ps=x=>`<span class="nrpos ${x}">${x==='S'?'Sim':'Não'}</span>`;
+ const tem=[...new Set(NR.v.map(v=>v[6]||''))];
+ const linhas=t=>NR.v.filter(v=>t==null||(v[6]||'')===t).map(v=>`<tr><td>${dt(v[1])}</td><td><b>${esc(v[2]||'')}</b><br>${esc(v[3]||'')}${v[6]?`<br><span class="nrtema">${esc(TEMAS[v[6]]||v[6])}</span>`:''}</td><td>${ps(v[4])}</td></tr>`).join('');
+ b.innerHTML=`<div class="nrf">Nota = <b>${P('alinhamento')}%</b> alinhamento + ${L.slice(1).map(x=>`<b>${P(x[0])}%</b> ${x[1].toLowerCase()}`).join(' + ')}</div>
+ <table class="nrt"><thead><tr><th>Parte</th><th>Peso</th><th>Como é medida</th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${x[1]}</b></td><td>${P(x[0])}%</td><td>${x[2]}</td></tr>`).join('')}</tbody></table>
+ <p class="sm">Se alguma parte não puder ser medida para alguém (por exemplo, pouco tempo de mandato), ela sai da conta e o peso é dividido entre as outras.</p>
+ <h3 style="margin-top:22px" id="votacoes-nasruas">As votações que contam na nota (${NR.v.length})</h3>
+ <p>Escolhidas pela coordenação do Nas Ruas por tema: anticorrupção, segurança, economia e valores. Datas comemorativas e assuntos burocráticos ficam de fora. A coluna mostra como o Nas Ruas votaria.</p>
+ <div class="chips" id="nrtf"><button class="chip" aria-pressed="true" data-t="*">Todas</button>${tem.map(t=>`<button class="chip" aria-pressed="false" data-t="${esc(t)}">${esc(TEMAS[t]||t)}</button>`).join('')}</div>
+ <div style="overflow-x:auto"><table class="nrt"><thead><tr><th>Data</th><th>Votação</th><th>Nas Ruas</th></tr></thead><tbody id="nrtb">${linhas(null)}</tbody></table></div>
+ ${NR.p&&NR.p.length?`<h3 style="margin-top:22px">Pautas que o Nas Ruas acompanha</h3><p>Ainda sem votação do texto principal no plenário. Quando forem votadas, entram na nota sozinhas, na atualização da madrugada seguinte.</p><table class="nrt"><tbody>${NR.p.map(p=>`<tr><td><b>${esc(p[0])}</b><br>${esc(p[1])}</td><td>${ps(p[2])}</td></tr>`).join('')}</tbody></table>`:''}`;
+ document.getElementById('nrtf').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#nrtf .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));document.getElementById('nrtb').innerHTML=linhas(c.dataset.t==='*'?null:c.dataset.t)});
+}}}catch(e){console.log('metodologia',e)}
 // ===== ficha: como votou nas pautas marcadas pelo NasRuas (arquivos n/)
 async function wireNR(d){const box=document.getElementById('nrvc');if(!box||!NR||!NR.v||!NR.v.length)return;
  let det=null;try{const r=await fetch('n/'+(d.id%64)+'.json');if(r.ok)det=(await r.json())[d.id]||null}catch(e){}
