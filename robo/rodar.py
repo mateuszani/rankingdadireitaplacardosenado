@@ -224,6 +224,38 @@ def carregar_posicoes():
     return c
 
 
+def votacoes_das_pautas(NRC, votos_por_id, data, secreta):
+    """Pautas que o Nas Ruas acompanha (posicoes_nasruas.json, 'pautas'): quando o plenário do Senado vota o texto principal
+    em votação aberta, a votação mais recente entra sozinha na nota e na lista das leis que dividiram o Congresso."""
+    novas = {}
+    for sig, cfg in (NRC.get("pautas") or {}).items():
+        m = re.match(r"^([A-Z]+)\s+(\d+)/(\d{4})$", sig.strip())
+        if not m or cfg.get("posicao") not in ("S", "N"):
+            continue
+        tipo, num, ano = m.groups()
+        achadas = []
+        for i, v in votos_por_id.items():
+            if secreta.get(i) or str(v.get("sigla")) != tipo or str(v.get("numero")).lstrip("0") != num.lstrip("0") or str(v.get("ano")) != ano:
+                continue
+            desc = str(v.get("descricaoVotacao") or "")
+            # texto principal: o projeto ou o substitutivo; requerimento, destaque, artigo ou emenda avulsa não contam
+            if re.search(r"(Requerimento|destacad|Expressão|\bArt\.|Emendas,|turno suplementar|Questão de Ordem)", desc, re.I):
+                continue
+            if re.search(r"Votação nominal d[aoe]s? Emenda", desc, re.I) and "Substitutivo" not in desc:
+                continue
+            achadas.append((data[i], i))
+        if achadas:
+            i = max(achadas)[1]
+            if i not in NRC["votacoes"]:
+                novas[i] = {"posicao": cfg["posicao"], "peso": cfg.get("peso", 1), "sigla": sig, "titulo": cfg.get("titulo") or sig,
+                            "tema": cfg.get("tema", ""), "auto": True}
+    if novas:
+        log(f"  pautas acompanhadas votadas no plenário: {', '.join(v['sigla'] for v in novas.values())} (entram na nota)")
+    NRC["votacoes"].update(novas)
+    NRC["auto"] = novas
+    return NRC
+
+
 def carregar_polemicas():
     """Lista escolhida à mão das leis que dividiram o Congresso (robo/leis_polemicas.json). Vazia = regra automática."""
     try:
@@ -403,7 +435,7 @@ def calcular_votacoes(V, O, sens):
             if i in GOV:
                 s["govT"] += 1; s["gov"] += GOV[i] == mine
     # alinhamento com a posição do Nas Ruas (robo/posicoes_nasruas.json); faltar, abster ou obstruir conta como não alinhado
-    NRC = carregar_posicoes()
+    NRC = votacoes_das_pautas(carregar_posicoes(), dict(zip(ids, vots)), data, secreta)
     ALIN, DET = {}, {}
     marc = {k: v for k, v in NRC["votacoes"].items() if k in data and not secreta[k] and v.get("posicao") in ("S", "N")}
     acc = collections.defaultdict(lambda: [0.0, 0.0, 0])
@@ -450,6 +482,8 @@ def calcular_votacoes(V, O, sens):
     # lista escolhida à mão (leis polêmicas): se existir, substitui a regra automática
     POL = carregar_polemicas()
     if POL:
+        ja = {it["id"] for it in POL}
+        POL += [{"id": i, "sigla": v["sigla"], "titulo": v["titulo"], "posicao": v["posicao"]} for i, v in NRC.get("auto", {}).items() if i not in ja]
         sel = []
         for it in POL:
             i = it["id"]
@@ -493,7 +527,8 @@ def calcular_votacoes(V, O, sens):
     for k, v in marc.items():
         vv_ = by_id[k]
         ident = (vv_.get("identificacao") or "").split(" (")[0]
-        NRV.append([k, data[k][:10], ident, cortar(vv_.get("ementa") or vv_.get("descricaoVotacao") or "", 200), v["posicao"], float(v.get("peso") or 1)])
+        NRV.append([k, data[k][:10], v.get("sigla") or ident, v.get("titulo") or cortar(vv_.get("ementa") or vv_.get("descricaoVotacao") or "", 200),
+                    v["posicao"], float(v.get("peso") or 1)])
     NRV.sort(key=lambda x: x[1], reverse=True)
     stats = {"votacoes": len(ids), "abertas": len(abertas), "por_ano": R["meta"]["porAno"], "placar": placar,
              "votos": sum(len(VOTOS[i]) for i in ids), "gov": len(GOV), "sem_votos": [i for i in abertas if len(VOTOS[i]) < 60], "ult": ULT, "alin": ALIN, "nr_marcadas": len(NRC["votacoes"]), "nrv": NRV, "det": DET}
@@ -970,7 +1005,7 @@ def main():
             log(f"  nota Nas Ruas: {len(NRC['votacoes'])} votações marcadas, {len(com)} senadores com nota nova"
                 + (f", média {sum(v[0] for v in com) / len(com):.1f}" if com else "") + ("" if NRC["ativa"] else " (ainda não ativa no site)"))
             if NRC["ativa"] and com:
-                NR = {"pesos": NRC["pesos"], "n": len([k for k, v in NRC["votacoes"].items() if v.get("posicao") in ("S", "N")]), "v": sv["nrv"],
+                NR = {"pesos": NRC["pesos"], "n": len(sv["nrv"]), "v": sv["nrv"],
                       "minimo": NRC["minimo_votacoes"], "a": {i: v[1:] for i, v in NRn.items()}, "e": sc.get("eq") or {}}
                 for r in NOTA:
                     r[1] = NRn[r[0]][0]

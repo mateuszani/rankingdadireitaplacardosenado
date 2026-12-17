@@ -1,5 +1,5 @@
 {
- "_leia": "Posição do Movimento Nas Ruas em cada votação, definida pela coordenação na planilha 'Nota Nas Ruas — posição do movimento nas votações'. Enquanto 'ativa' for false, o site continua com a nota antiga (4 critérios). posicao: S ou N. peso: 1 a 3.",
+ "_leia": "Posição do Movimento Nas Ruas em cada votação. 'votacoes': votações já feitas, escolhidas por tema (anticorrupção, segurança, economia, valores), revisadas em 17/12/2026 (saíram votações de procedimento; Ficha Limpa passou a 'Não', contra o projeto que encurta a inelegibilidade). 'pautas': projetos que o Nas Ruas acompanha e que ainda não foram votados no plenário do Senado; quando o plenário votar o texto principal, o robô coloca a votação na nota e na lista 'Leis que dividiram o Congresso' sozinho, na madrugada seguinte. posicao: S ou N. peso: 1 a 3.",
  "ativa": true,
  "minimo_votacoes": 1,
  "pesos": {
@@ -10,35 +10,165 @@
   "emendas": 0.1
  },
  "votacoes": {
-  "7095-4408": {
-   "posicao": "S",
-   "peso": 1
+  "6874-4190": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PEC 9/2023",
+   "titulo": "Perdoa os partidos que não cumpriram a cota mínima de dinheiro para candidaturas de mulheres e de pessoas negras (2º turno)",
+   "tema": "anticorrupção"
+  },
+  "7007-4323": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PLP 192/2023",
+   "titulo": "Muda a Lei da Ficha Limpa: a inelegibilidade de 8 anos passa a contar mais cedo, e o político condenado volta antes às eleições",
+   "tema": "anticorrupção"
+  },
+  "7129-4443": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PL 2720/2023",
+   "titulo": "Cria o crime de discriminar políticos e pessoas investigadas, como negar a abertura de conta em banco",
+   "tema": "anticorrupção"
   },
   "7041-4356": {
    "posicao": "S",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PL 2162/2023",
+   "titulo": "PL da Dosimetria: diminui as penas de crimes contra a democracia, como as dos condenados pelo 8 de janeiro",
+   "tema": "segurança"
   },
-  "7032-4348": {
+  "7037-4352": {
    "posicao": "S",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PL 5582/2025",
+   "titulo": "PL Antifacção: Marco Legal de Combate ao Crime Organizado",
+   "tema": "segurança"
   },
-  "7033-4349": {
+  "6825-4147": {
    "posicao": "S",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PEC 45/2023",
+   "titulo": "Põe na Constituição que portar e possuir droga é crime, em qualquer quantidade (2º turno)",
+   "tema": "segurança"
+  },
+  "6818-4140": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PL 2253/2022",
+   "titulo": "Acaba com a saidinha temporária de presos e amplia o uso de tornozeleira",
+   "tema": "segurança"
+  },
+  "6777-4096": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PEC 45/2019",
+   "titulo": "Reforma tributária: troca 5 impostos (PIS, Cofins, IPI, ICMS e ISS) por CBS e IBS (2º turno)",
+   "tema": "economia"
+  },
+  "6951-4268": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PLP 177/2023",
+   "titulo": "Aumenta de 513 para 531 o número de deputados federais, a partir de 2027",
+   "tema": "economia"
   },
   "7016-4332": {
    "posicao": "N",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PL 769/2024",
+   "titulo": "Cria cargos e funções comissionadas no Supremo Tribunal Federal (STF)",
+   "tema": "economia"
   },
-  "7007-4323": {
-   "posicao": "S",
-   "peso": 1
+  "7030-4346": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PLP 163/2025",
+   "titulo": "Tira do limite de gastos do governo e das metas fiscais algumas despesas temporárias com educação e saúde",
+   "tema": "economia"
   },
-  "6921-4238": {
+  "7095-4408": {
    "posicao": "S",
-   "peso": 1
+   "peso": 1,
+   "sigla": "PLP 73/2025",
+   "titulo": "Protege o orçamento das agências reguladoras contra bloqueios do governo",
+   "tema": "economia"
+  },
+  "7116-4430": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PLP 299/2026",
+   "titulo": "Ajuste fiscal do governo: muda o arcabouço fiscal e amplia a arrecadação federal a partir de 2027",
+   "tema": "economia"
+  },
+  "7128-4442": {
+   "posicao": "N",
+   "peso": 1,
+   "sigla": "PL 6155/2026",
+   "titulo": "Cria a Cide-Digital, novo tributo sobre grandes empresas de tecnologia",
+   "tema": "economia"
+  },
+  "6935-4252": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PL 2159/2021",
+   "titulo": "Nova lei geral do licenciamento ambiental",
+   "tema": "economia"
+  },
+  "6782-4100": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PEC 8/2021",
+   "titulo": "Limita as decisões individuais (monocráticas) dos ministros do STF e os pedidos de vista (2º turno)",
+   "tema": "valores"
+  },
+  "6756-4077": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PL 2903/2023",
+   "titulo": "Marco temporal em lei: terra indígena só onde havia ocupação indígena em 5 de outubro de 1988",
+   "tema": "valores"
+  },
+  "7033-4349": {
+   "posicao": "S",
+   "peso": 1,
+   "sigla": "PEC 48/2023",
+   "titulo": "Marco temporal na Constituição: terra indígena só onde havia ocupação indígena em 5 de outubro de 1988 (2º turno)",
+   "tema": "valores"
   }
  },
- "definido_em": "2026-11-19",
- "_regra": "Conta todas as votações marcadas do período em que o parlamentar estava no mandato. Faltar, se abster ou obstruir conta como não alinhado: ele está lá para votar."
+ "definido_em": "2026-12-17",
+ "_regra": "Conta todas as votações marcadas do período em que o parlamentar estava no mandato. Faltar, se abster ou obstruir conta como não alinhado: ele está lá para votar.",
+ "pautas": {
+  "PEC 32/2015": {
+   "posicao": "S",
+   "tema": "segurança",
+   "titulo": "Reduz a maioridade penal de 18 para 16 anos"
+  },
+  "PEC 333/2017": {
+   "posicao": "S",
+   "tema": "anticorrupção",
+   "titulo": "Acaba com o foro privilegiado"
+  },
+  "PDL 3/2025": {
+   "posicao": "S",
+   "tema": "valores",
+   "titulo": "Derruba a Resolução 258/2024 do Conanda, sobre aborto em crianças e adolescentes vítimas de violência sexual"
+  },
+  "PEC 5/2023": {
+   "posicao": "S",
+   "tema": "valores",
+   "titulo": "Garante a isenção de impostos de templos religiosos e entidades sem fins lucrativos"
+  },
+  "PL 709/2023": {
+   "posicao": "S",
+   "tema": "valores",
+   "titulo": "Impõe impedimentos a quem invade propriedades"
+  },
+  "PL 2630/2020": {
+   "posicao": "N",
+   "tema": "valores",
+   "titulo": "PL da Censura (Fake News): regras para as redes sociais removerem conteúdo"
+  }
+ }
 }
