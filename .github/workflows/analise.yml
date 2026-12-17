@@ -1,0 +1,20 @@
+name: Análise temporária das votações
+on:
+  push:
+    branches: [analise-votacoes]
+    paths: [analise/listar.py, .github/workflows/analise.yml]
+permissions:
+  contents: write
+jobs:
+  listar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas==2.2.3 requests==2.32.3
+      - run: python analise/listar.py
+      - run: |
+          git config user.name "robo-analise"; git config user.email "robo@users.noreply.github.com"
+          git add analise/*.json && git commit -m "Lista de votações para revisão" && git push
